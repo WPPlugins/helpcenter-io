@@ -1,0 +1,223 @@
+/* FAQ Section block, in the editor only. The page draws the section with its HelpCenter.io design. */
+
+.hcio-faq-block {
+	--hcio-accent: var(--wp-admin-theme-color, #3858e9);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #1e1e1e;
+}
+
+.hcio-faq-block .hcio-faq-block__placeholder .components-placeholder__fieldset {
+	flex-direction: column;
+	align-items: stretch;
+	max-width: 560px;
+}
+
+.hcio-faq-block__loading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #50575e;
+}
+
+.hcio-faq-block__loading .components-spinner {
+	margin: 0;
+}
+
+.hcio-faq-block__choices {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.hcio-faq-block__choices li {
+	margin: 0;
+}
+
+.hcio-faq-block__choice {
+	display: grid;
+	gap: 2px;
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	text-align: left;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.hcio-faq-block__choice:hover {
+	border-color: var(--hcio-accent);
+}
+
+.hcio-faq-block__choice:focus-visible {
+	outline: none;
+	border-color: var(--hcio-accent);
+	box-shadow: 0 0 0 1px var(--hcio-accent);
+}
+
+.hcio-faq-block__choice-title {
+	font-weight: 600;
+}
+
+.hcio-faq-block__choice-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.hcio-faq-block__tag {
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #fcf9e8;
+	color: #8a6d00;
+	font-weight: 500;
+}
+
+.hcio-faq-block__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.hcio-faq-block__row--footer {
+	margin-top: 12px;
+	justify-content: space-between;
+}
+
+.hcio-faq-block__empty p,
+.hcio-faq-block__hint {
+	margin: 0 0 12px;
+	color: #50575e;
+}
+
+.hcio-faq-block__key {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.hcio-faq-block__key .components-base-control {
+	flex: 1 1 auto;
+}
+
+.hcio-faq-block__key + .hcio-faq-block__hint {
+	margin: 12px 0 0;
+}
+
+/* Preview */
+
+.hcio-faq-block__card {
+	padding: 18px 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.hcio-faq-block__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.hcio-faq-block__icon {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--hcio-accent) 12%, #fff);
+	color: var(--hcio-accent);
+}
+
+.hcio-faq-block__icon svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+}
+
+.hcio-faq-block__title {
+	display: block;
+	font-size: 15px;
+}
+
+.hcio-faq-block__meta {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.hcio-faq-block__questions {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid #f0f0f1;
+}
+
+.hcio-faq-block__questions li {
+	position: relative;
+	margin: 0;
+	padding: 10px 28px 10px 0;
+	border-bottom: 1px solid #f0f0f1;
+	font-weight: 500;
+}
+
+.hcio-faq-block__questions li:not(.hcio-faq-block__more)::after {
+	content: "";
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	width: 7px;
+	height: 7px;
+	border: solid #8c8f94;
+	border-width: 0 1.5px 1.5px 0;
+	transform: translateY(-70%) rotate(45deg);
+}
+
+.hcio-faq-block__questions .hcio-faq-block__more {
+	color: #50575e;
+	font-weight: 400;
+	border-bottom: 0;
+}
+
+.hcio-faq-block__note {
+	margin: 12px 0 0;
+	color: #757575;
+	font-size: 12px;
+}
+
+.hcio-faq-block__notice {
+	margin: 0 0 12px;
+}
+
+.hcio-faq-block__notice p {
+	margin: 0 0 8px;
+}
+
+.hcio-faq-block__failure {
+	color: #b32d2e;
+}
+
+.hcio-faq-block__panel {
+	display: grid;
+	gap: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hcio-faq-block__choice {
+		transition: none;
+	}
+}

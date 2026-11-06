@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "helpcenter-io/faq-section",
+	"version": "1.0.0",
+	"title": "FAQ Section",
+	"category": "widgets",
+	"description": "Show a FAQ section from your HelpCenter.io help center. Its questions stay in sync with the help center.",
+	"keywords": [ "faq", "questions", "answers", "accordion", "help center" ],
+	"textdomain": "helpcenter-io",
+	"attributes": {
+		"sectionKey": {
+			"type": "string",
+			"default": ""
+		},
+		"sectionId": {
+			"type": "number",
+			"default": 0
+		},
+		"sectionType": {
+			"type": "string",
+			"default": ""
+		},
+		"sectionTitle": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css"
+}
