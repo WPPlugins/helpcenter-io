@@ -4,7 +4,7 @@ Tags: faq, help center, knowledge base, help widget, ai search
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Add the HelpCenter.io smart widget to your site and place FAQ sections on any pa
 
 = Set up in a minute =
 
-Paste an API key and the plugin:
+Paste a Read & write API key and click Connect, and the plugin:
 
 * installs the widget on every page, with no code to copy;
 * adds your site to the help center's allowed websites, so the widget is not refused (the most common reason a widget does not appear);
@@ -61,7 +61,7 @@ No API key? Paste your widget ID instead, from **Embeddables** in HelpCenter.io.
 
 = The widget does not appear. What do I check? =
 
-Open **HelpCenter.io** in the admin menu. The Setup checklist names what is missing. Most often it is your site's address not being on the help center's **Embedding origins**: with a Read & write key, click **Allow** next to it.
+Open **HelpCenter.io** in the admin menu. The **Setup** list names what is missing. Most often it is your site's address not being on the help center's **Embedding origins**: with a Read & write key, click **Allow** next to it.
 
 Also check that the widget is switched on, that the page is not excluded by your page rules, and clear your page cache after changing settings.
 
@@ -83,7 +83,7 @@ Signed-in users now read private articles in the widget. On a private help cente
 
 = Does it slow my site down? =
 
-The widget loads asynchronously, after your page. FAQ structured data is cached on your server, so a page view does not wait for HelpCenter.io.
+The widget loads asynchronously, after your page. FAQ structured data is cached on your server for six hours, so a page view does not wait for HelpCenter.io.
 
 = Where is my API key stored? =
 
@@ -91,7 +91,7 @@ In your WordPress database, never in your pages. Visitors never see it. The sing
 
 = Does it work with page caching? =
 
-Yes. Clear the cache after you change the plugin's settings. With single sign-on, a signed-in user's page carries a short-lived, single-use sign-in token, and the widget asks your site for a fresh one whenever it needs it. Caching plugins serve signed-in users uncached pages by default; keep it that way.
+Yes. Clear the cache after you change the plugin's settings. With single sign-on, a signed-in user's page carries a sign-in token that HelpCenter.io accepts once and only for five minutes, and the widget asks your site for a fresh one whenever it needs it. Caching plugins serve signed-in users uncached pages by default; keep it that way.
 
 = Can I change what the widget sends? =
 
@@ -113,13 +113,16 @@ HelpCenter.io [terms of service](https://helpcenter.io/legal/terms) and [privacy
 1. The smart widget on a page: visitors search your help center and read its answers without leaving your site.
 2. A FAQ section on a page. Its questions come from your help center, so editing an answer there updates every page that shows it.
 3. The FAQ Section block: pick a section and see its questions in the editor.
-4. Connect with an API key.
-5. The Setup checklist names what is left to do, each item with a one-click fix.
+4. Connect with an API key, in three steps.
+5. The Setup list names what is left to do, each item with a one-click fix.
 6. Widget settings: where it shows, its position and its language.
 7. Single sign-on: WordPress users read your private articles without a second account.
 8. Your FAQ sections, each with its shortcode, and a one-click Allow for this site.
 
 == Changelog ==
+
+= 1.0.1 =
+* Connect now adds your site to the help center's Embedding origins itself when your API key may change them, so the widget shows without a second click. A Read only key still leaves the **Allow** step to you.
 
 = 1.0.0 =
 * First release: the smart widget, the FAQ Section block and shortcode, FAQ structured data, guided setup with one-click fixes, and single sign-on for WordPress users.

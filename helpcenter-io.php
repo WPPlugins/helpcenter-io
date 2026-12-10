@@ -3,7 +3,7 @@
  * Plugin Name:       HelpCenter.io – Smart Widget & FAQ Sections
  * Plugin URI:        https://helpcenter.io/product/smart-widget
  * Description:       Add the HelpCenter.io smart widget to your site and embed FAQ sections in any page, in a few clicks.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            HelpCenter.io
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HELPCENTER_IO_VERSION', '1.0.0' );
+define( 'HELPCENTER_IO_VERSION', '1.0.1' );
 define( 'HELPCENTER_IO_FILE', __FILE__ );
 define( 'HELPCENTER_IO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HELPCENTER_IO_URL', plugin_dir_url( __FILE__ ) );

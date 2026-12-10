@@ -163,6 +163,26 @@ final class HelpCenter_IO_Connection {
 	}
 
 	/**
+	 * Allow this website when the last check says it is not allowed yet and the
+	 * key may change Embedding origins. Connect calls it, so the widget shows
+	 * without a second click; a key that may not change them leaves the Setup
+	 * card's Allow step to the admin.
+	 *
+	 * @return bool|WP_Error True when this site was added, false when nothing
+	 *                       was needed or possible, or the API's error.
+	 */
+	public static function allow_this_site_if_needed() {
+		$widget = self::widget();
+		if ( false !== self::site_is_allowed() || empty( $widget['embedding_origins_editable'] ) || '' === HelpCenter_IO_Hosts::site_host() ) {
+			return false;
+		}
+
+		$result = self::allow_this_site();
+
+		return is_wp_error( $result ) ? $result : true;
+	}
+
+	/**
 	 * The help center's FAQ sections, each with whether it may show here.
 	 * Cached for a minute: the block editor asks on every block it draws.
 	 *

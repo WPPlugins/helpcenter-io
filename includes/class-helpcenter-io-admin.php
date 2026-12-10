@@ -149,11 +149,16 @@ final class HelpCenter_IO_Admin {
 			self::back( 'error', $refreshed->get_error_message() );
 		}
 
-		self::back(
-			'success',
-			/* translators: %s: the help center's name. */
-			sprintf( __( 'Connected to %s.', 'helpcenter-io' ), (string) ( $site['name'] ?? $site['subdomain'] ?? '' ) )
-		);
+		/* translators: %s: the help center's name. */
+		$connected = sprintf( __( 'Connected to %s.', 'helpcenter-io' ), (string) ( $site['name'] ?? $site['subdomain'] ?? '' ) );
+
+		// A failure here is not a failed connection: the Setup card keeps its Allow button.
+		if ( true === HelpCenter_IO_Connection::allow_this_site_if_needed() ) {
+			/* translators: %s: this website's host name. */
+			$connected .= ' ' . sprintf( __( '%s can now show the widget.', 'helpcenter-io' ), HelpCenter_IO_Hosts::site_host() );
+		}
+
+		self::back( 'success', $connected );
 	}
 
 	public static function handle_use_widget_id(): void {
