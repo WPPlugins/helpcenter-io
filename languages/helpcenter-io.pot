@@ -2,628 +2,898 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HelpCenter.io – Smart Widget & FAQ Sections 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helpcenter-io\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-06T14:53:22+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-17T18:03:26+00:00\n"
+"Project-Id-Version: HelpCenter.io – Smart Widget & FAQ Sections 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/helpcenter-io\n"
 "X-Domain: helpcenter-io\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: helpcenter-io.php
+#: helpcenter-io.php:3
 msgid "HelpCenter.io – Smart Widget & FAQ Sections"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: helpcenter-io.php
+#: helpcenter-io.php:4
 msgid "https://helpcenter.io/product/smart-widget"
 msgstr ""
 
 #. Description of the plugin
-#: helpcenter-io.php
-msgid "Add the HelpCenter.io smart widget to your site and embed FAQ sections in any page, in a few clicks."
+#: helpcenter-io.php:5
+msgid "Add the HelpCenter.io smart widget, embed FAQ sections in any page, and serve your help center at a path of your site."
 msgstr ""
 
 #. Author of the plugin
-#: helpcenter-io.php
-#: includes/class-helpcenter-io-admin.php:46
-#: includes/class-helpcenter-io-admin.php:47
-#: includes/class-helpcenter-io-admin.php:365
-#: includes/class-helpcenter-io-admin.php:418
+#: helpcenter-io.php:9
+#: includes/class-helpcenter-io-admin.php:49
+#: includes/class-helpcenter-io-admin.php:50
+#: includes/class-helpcenter-io-admin.php:441
+#: includes/class-helpcenter-io-admin.php:494
 msgid "HelpCenter.io"
 msgstr ""
 
 #. Author URI of the plugin
-#: helpcenter-io.php
+#: helpcenter-io.php:10
 msgid "https://helpcenter.io"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:86
+#: includes/class-helpcenter-io-admin.php:89
 msgid "Settings"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:86
-#: includes/class-helpcenter-io-admin.php:439
+#: includes/class-helpcenter-io-admin.php:89
+#: includes/class-helpcenter-io-admin.php:515
 msgid "Connect"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:104
+#: includes/class-helpcenter-io-admin.php:107
 msgid "HelpCenter.io is almost ready."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:105
+#: includes/class-helpcenter-io-admin.php:108
 msgid "Connect your help center to add the smart widget and FAQ sections to this site."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:107
+#: includes/class-helpcenter-io-admin.php:110
 #: blocks/faq-section/index.js:178
 msgid "Connect HelpCenter.io"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:130
+#: includes/class-helpcenter-io-admin.php:133
 msgid "Paste an API key to connect."
 msgstr ""
 
 #. translators: %s: the help center's name.
-#: includes/class-helpcenter-io-admin.php:153
+#: includes/class-helpcenter-io-admin.php:159
 #, php-format
 msgid "Connected to %s."
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:158
+#: includes/class-helpcenter-io-admin.php:164
 #, php-format
 msgid "%s can now show the widget."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:171
+#: includes/class-helpcenter-io-admin.php:177
 msgid "Paste your widget ID. It is the app_id in the widget code on the Embeddables page."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:181
+#: includes/class-helpcenter-io-admin.php:187
 msgid "Widget ID saved. The widget now loads on your pages."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:191
+#: includes/class-helpcenter-io-admin.php:197
 msgid "Disconnected. The widget and FAQ sections no longer load on this site."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:202
+#: includes/class-helpcenter-io-admin.php:211
 msgid "Checked with HelpCenter.io."
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:216
+#: includes/class-helpcenter-io-admin.php:225
 #, php-format
 msgid "%s can now show the widget. Help center pages pick up the change within a few minutes."
 msgstr ""
 
 #. translators: 1: number of FAQ sections, 2: this website's host name.
-#: includes/class-helpcenter-io-admin.php:248
+#: includes/class-helpcenter-io-admin.php:257
 #, php-format
 msgid "%1$d FAQ section can now show on %2$s."
 msgid_plural "%1$d FAQ sections can now show on %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-helpcenter-io-admin.php:281
+#: includes/class-helpcenter-io-admin.php:290
 msgid "Settings saved, but sign-in stays off until you paste the shared secret."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:286
+#: includes/class-helpcenter-io-admin.php:295
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:291
+#: includes/class-helpcenter-io-admin.php:321
+msgid "Subfolder hosting is off. Your help center answers at its own address again."
+msgstr ""
+
+#. translators: 1: an address, such as "https://www.example.com/help". 2: why the check did not run, and when to try again.
+#: includes/class-helpcenter-io-admin.php:336
+#, php-format
+msgid "Your help center answers at %1$s. The setup check did not run: %2$s"
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:345
+#, php-format
+msgid "Your help center answers at %s, but the setup check found something to fix. See Subfolder hosting below."
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:351
+#, php-format
+msgid "The setup check passed. Your help center is live at %s."
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:355
+#, php-format
+msgid "The setup check passed. Your help center answers at %s; go live in HelpCenter.io when you are ready."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:360
 msgid "You are not allowed to change HelpCenter.io settings."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:366
+#: includes/class-helpcenter-io-admin.php:442
 msgid "Smart widget and FAQ sections for this site."
 msgstr ""
 
 #. translators: %s: the help center's name.
-#: includes/class-helpcenter-io-admin.php:372
+#: includes/class-helpcenter-io-admin.php:448
 #, php-format
 msgid "Connected to %s"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:376
+#: includes/class-helpcenter-io-admin.php:452
 msgid "Widget ID only"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:406
+#: includes/class-helpcenter-io-admin.php:482
 msgid "Connect your help center"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:407
+#: includes/class-helpcenter-io-admin.php:483
 msgid "Connect once and this plugin installs the widget, allows this site to show it, and lists your FAQ sections in the block editor."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:412
+#: includes/class-helpcenter-io-admin.php:488
 msgid "Open your API keys"
 msgstr ""
 
 #. translators: %s: link to the HelpCenter.io dashboard.
-#: includes/class-helpcenter-io-admin.php:417
+#: includes/class-helpcenter-io-admin.php:493
 #, php-format
-msgid "In %s, go to Settings → API keys."
+msgid "In %s, go to Settings → API & webhooks → API keys."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:418
-#: includes/class-helpcenter-io-admin.php:987
+#: includes/class-helpcenter-io-admin.php:494
+#: includes/class-helpcenter-io-admin.php:1437
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:424
+#: includes/class-helpcenter-io-admin.php:500
 msgid "Create a key"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:425
+#: includes/class-helpcenter-io-admin.php:501
 msgid "Name it “WordPress” and choose Read & write, so the plugin can allow this site for you."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:428
+#: includes/class-helpcenter-io-admin.php:504
 msgid "Paste it below"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:429
+#: includes/class-helpcenter-io-admin.php:505
 msgid "The key stays on this server. Visitors never see it."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:436
-#: includes/class-helpcenter-io-admin.php:873
+#: includes/class-helpcenter-io-admin.php:512
+#: includes/class-helpcenter-io-admin.php:1321
 msgid "API key"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:444
+#: includes/class-helpcenter-io-admin.php:520
 msgid "No API key? Use your widget ID instead"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:445
+#: includes/class-helpcenter-io-admin.php:521
 msgid "The widget ID is the app_id in the widget code on the Embeddables page of HelpCenter.io. With an ID alone you add this site to the help center’s allowed websites yourself, and paste each FAQ section’s key."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:449
-#: includes/class-helpcenter-io-admin.php:450
-#: includes/class-helpcenter-io-admin.php:876
+#: includes/class-helpcenter-io-admin.php:525
+#: includes/class-helpcenter-io-admin.php:526
+#: includes/class-helpcenter-io-admin.php:1324
 msgid "Widget ID"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:451
+#: includes/class-helpcenter-io-admin.php:527
 msgid "Use this widget"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:472
+#: includes/class-helpcenter-io-admin.php:548
 msgid "Your plan does not include the widget"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:473
+#: includes/class-helpcenter-io-admin.php:549
 msgid "Upgrade your HelpCenter.io plan to show the widget and FAQ sections on your site."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:474
+#: includes/class-helpcenter-io-admin.php:550
+#: includes/class-helpcenter-io-admin.php:952
 msgid "See plans"
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:483
+#: includes/class-helpcenter-io-admin.php:559
 #, php-format
 msgid "%s may show the widget"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:484
+#: includes/class-helpcenter-io-admin.php:560
 msgid "This site is on your help center’s Embedding origins."
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:490
-#: includes/class-helpcenter-io-admin.php:499
+#: includes/class-helpcenter-io-admin.php:566
+#: includes/class-helpcenter-io-admin.php:575
 #, php-format
 msgid "%s is not allowed to show the widget yet"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:491
+#: includes/class-helpcenter-io-admin.php:567
 msgid "HelpCenter.io answers the widget only on websites on its Embedding origins. Until this one is added, the widget does not appear."
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:493
+#: includes/class-helpcenter-io-admin.php:569
 #, php-format
 msgid "Allow %s"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:500
-msgid "This API key can only read. Add this site under Settings → Embedding origins in HelpCenter.io, or connect with a Read & write key to do it from here."
+#: includes/class-helpcenter-io-admin.php:576
+msgid "This API key can only read. Add this site under Settings → Access & security → Embedding origins in HelpCenter.io, or connect with a Read & write key to do it from here."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:501
-#: includes/class-helpcenter-io-admin.php:518
-msgid "Open Settings"
+#: includes/class-helpcenter-io-admin.php:577
+msgid "Open Embedding origins"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:511
+#: includes/class-helpcenter-io-admin.php:579
+#: includes/class-helpcenter-io-admin.php:625
+msgid "Copy host"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:588
 msgid "Your help center is open to visitors"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:516
+#: includes/class-helpcenter-io-admin.php:593
 msgid "The widget is not serving every visitor"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:526
+#: includes/class-helpcenter-io-admin.php:595
+#: includes/class-helpcenter-io-admin.php:961
+msgid "Open Settings"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:603
 msgid "Widget seen running"
 msgstr ""
 
-#. translators: %s: a span of time, such as "3 hours".
-#: includes/class-helpcenter-io-admin.php:529
+#: includes/class-helpcenter-io-admin.php:606
 #, php-format
 msgid "Last seen %s ago."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:535
+#: includes/class-helpcenter-io-admin.php:612
 msgid "Waiting to see the widget run"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:536
+#: includes/class-helpcenter-io-admin.php:613
 msgid "HelpCenter.io checks once a day, so this turns green up to a day after the widget first loads on a page."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:537
+#: includes/class-helpcenter-io-admin.php:614
 msgid "View your site"
 msgstr ""
 
 #. translators: %s: this website's host name.
-#: includes/class-helpcenter-io-admin.php:544
+#: includes/class-helpcenter-io-admin.php:621
 #, php-format
 msgid "Make sure %s may show the widget"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:545
-msgid "In HelpCenter.io, add this host under Settings → Embedding origins. Each FAQ section also needs it under Display on URLs."
+#: includes/class-helpcenter-io-admin.php:622
+msgid "In HelpCenter.io, add this host under Settings → Access & security → Embedding origins. Each FAQ section also needs it under Display on URLs."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:546
+#: includes/class-helpcenter-io-admin.php:623
 msgid "Open HelpCenter.io"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:554
+#: includes/class-helpcenter-io-admin.php:632
 msgid "The widget is switched off on this site"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:555
+#: includes/class-helpcenter-io-admin.php:633
 msgid "FAQ sections still show. Switch the widget on below."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:570
+#: includes/class-helpcenter-io-admin.php:648
 msgid "Setup"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:572
+#: includes/class-helpcenter-io-admin.php:650
+#: includes/class-helpcenter-io-admin.php:1112
 msgid "Check again"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:579
+#: includes/class-helpcenter-io-admin.php:657
 msgid "Everything is in place. The widget and your FAQ sections show on this site."
 msgstr ""
 
-#. translators: %d: number of setup steps still open.
-#: includes/class-helpcenter-io-admin.php:581
+#: includes/class-helpcenter-io-admin.php:659
 #, php-format
 msgid "%d thing left to do."
 msgid_plural "%d things left to do."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-helpcenter-io-admin.php:600
-msgid "Copy host"
-msgstr ""
-
-#: includes/class-helpcenter-io-admin.php:625
+#: includes/class-helpcenter-io-admin.php:680
 msgid "Widget"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:626
+#: includes/class-helpcenter-io-admin.php:681
 msgid "Show the widget on this site"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:628
+#: includes/class-helpcenter-io-admin.php:683
 msgid "Visitors search your help center, read articles and ask AI without leaving the page. Its look and messages are set in HelpCenter.io; where it shows is set here."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:632
+#: includes/class-helpcenter-io-admin.php:687
 msgid "Position"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:636
+#: includes/class-helpcenter-io-admin.php:691
 msgid "Bottom right"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:637
+#: includes/class-helpcenter-io-admin.php:692
 msgid "Bottom left"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:650
+#: includes/class-helpcenter-io-admin.php:705
 msgid "Language"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:652
+#: includes/class-helpcenter-io-admin.php:707
 msgid "Match the page’s language (recommended)"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:653
+#: includes/class-helpcenter-io-admin.php:708
 msgid "Always the help center’s main language"
 msgstr ""
 
 #. translators: %s: a language code, such as "de".
-#: includes/class-helpcenter-io-admin.php:658
+#: includes/class-helpcenter-io-admin.php:713
 #, php-format
 msgid "Always %s"
 msgstr ""
 
 #. translators: %s: a list of languages.
-#: includes/class-helpcenter-io-admin.php:667
+#: includes/class-helpcenter-io-admin.php:722
 #, php-format
 msgid "Your help center publishes in %s. With a translation plugin, each page shows its own language."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:669
+#: includes/class-helpcenter-io-admin.php:724
 msgid "With a translation plugin, each page shows its own language."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:676
+#: includes/class-helpcenter-io-admin.php:731
 msgid "Show the help button"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:676
+#: includes/class-helpcenter-io-admin.php:731
 msgid "Turn this off to open the widget only from your own links and buttons (see Tips)."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:677
+#: includes/class-helpcenter-io-admin.php:732
 msgid "Show proactive messages"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:677
+#: includes/class-helpcenter-io-admin.php:732
 msgid "The messages you set up under Embeddables in HelpCenter.io, such as a nudge on the pricing page."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:681
+#: includes/class-helpcenter-io-admin.php:736
 msgid "Pages"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:685
+#: includes/class-helpcenter-io-admin.php:740
 msgid "Every page"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:686
+#: includes/class-helpcenter-io-admin.php:741
 msgid "Only on these pages"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:687
+#: includes/class-helpcenter-io-admin.php:742
 msgid "Every page except these"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:694
+#: includes/class-helpcenter-io-admin.php:749
 msgid "Page addresses"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:696
+#: includes/class-helpcenter-io-admin.php:751
 msgid "One address per line, such as /pricing. A * matches anything: /docs/* is every page under /docs."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:705
+#: includes/class-helpcenter-io-admin.php:760
 msgid "Respect visitors’ cookie choices"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:708
+#: includes/class-helpcenter-io-admin.php:763
 msgid "A consent plugin that supports the WP Consent API is active: the widget records usage statistics only for visitors who allowed statistics cookies."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:709
+#: includes/class-helpcenter-io-admin.php:764
 msgid "Works with consent plugins that support the WP Consent API. None is active right now, so the widget records usage statistics for every visitor."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:717
+#: includes/class-helpcenter-io-admin.php:772
 msgid "Sign-in"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:718
+#: includes/class-helpcenter-io-admin.php:773
 msgid "Sign WordPress users in to the help center"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:720
+#: includes/class-helpcenter-io-admin.php:775
 msgid "Signed-in members read your private articles in the widget, and on the help center itself, without a second account. Uses HelpCenter.io single sign-on, on plans that include it."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:724
+#: includes/class-helpcenter-io-admin.php:779
 msgid "Shared secret"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:726
+#: includes/class-helpcenter-io-admin.php:781
 msgid "Paste the shared secret"
 msgstr ""
 
 #. translators: %s: last four characters of the saved secret.
-#: includes/class-helpcenter-io-admin.php:726
+#: includes/class-helpcenter-io-admin.php:781
 #, php-format
 msgid "Saved, ends in %s. Paste a new one to replace it."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:728
-msgid "Copy it from Settings → Single sign-on in HelpCenter.io. It stays on this server and signs a fresh token for each request."
+#: includes/class-helpcenter-io-admin.php:783
+msgid "Copy it from Settings → Access & security → Single sign-on in HelpCenter.io. It stays on this server and signs a fresh token for each request."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:729
+#: includes/class-helpcenter-io-admin.php:784
 msgid "Open Single sign-on"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:734
+#: includes/class-helpcenter-io-admin.php:789
 msgid "Who is signed in"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:740
+#: includes/class-helpcenter-io-admin.php:795
 msgid "Leave every role unticked to sign in every user with an account on this site. HelpCenter.io makes each one a reader, never a member of your team."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:745
+#: includes/class-helpcenter-io-admin.php:800
 msgid "Login URL for your help center"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:748
-#: includes/class-helpcenter-io-admin.php:837
+#: includes/class-helpcenter-io-admin.php:803
+#: includes/class-helpcenter-io-admin.php:892
+#: includes/class-helpcenter-io-admin.php:1273
 msgid "Copy"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:750
+#: includes/class-helpcenter-io-admin.php:805
 msgid "Paste this as the Login URL under Single sign-on in HelpCenter.io, so a private help center sends readers here to sign in, and back."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:755
+#: includes/class-helpcenter-io-admin.php:810
 msgid "Issuer and audience"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:756
+#: includes/class-helpcenter-io-admin.php:811
 msgid "Only if you set them in HelpCenter.io. They must match exactly."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:758
+#: includes/class-helpcenter-io-admin.php:813
 msgid "Issuer"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:759
+#: includes/class-helpcenter-io-admin.php:814
 msgid "Audience"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:766
+#: includes/class-helpcenter-io-admin.php:821
 msgid "Save changes"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:786
+#: includes/class-helpcenter-io-admin.php:841
 msgid "FAQ sections"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:788
+#: includes/class-helpcenter-io-admin.php:843
 msgid "Allow all on this site"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:791
+#: includes/class-helpcenter-io-admin.php:846
 msgid "Write each answer once in HelpCenter.io and show it on any page. Add the FAQ section block in the editor, or the shortcode anywhere else; edits in HelpCenter.io show up everywhere at once."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:796
+#: includes/class-helpcenter-io-admin.php:851
 msgid "Connect with an API key to list your sections here and pick them in the block editor. Until then, paste a section’s key into the block or the shortcode."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:799
+#: includes/class-helpcenter-io-admin.php:854
 msgid "No FAQ sections yet. Create one under Embeddables → FAQ sections in HelpCenter.io, then come back to place it."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:800
+#: includes/class-helpcenter-io-admin.php:855
 #: blocks/faq-section/index.js:209
 #: blocks/faq-section/index.js:255
 msgid "Create a FAQ section"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:806
+#: includes/class-helpcenter-io-admin.php:861
 #: blocks/faq-section/index.js:444
 msgid "Section"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:807
+#: includes/class-helpcenter-io-admin.php:862
 msgid "On this site"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:808
+#: includes/class-helpcenter-io-admin.php:863
 #: blocks/faq-section/index.js:479
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:816
+#: includes/class-helpcenter-io-admin.php:871
 #: blocks/faq-section/index.js:137
 msgid "Untitled section"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:821
+#: includes/class-helpcenter-io-admin.php:876
 #: blocks/faq-section/index.js:126
 msgid "Every published FAQ"
 msgstr ""
 
 #. translators: %d: number of questions in the section.
 #. translators: %d: number of questions.
-#: includes/class-helpcenter-io-admin.php:823
+#: includes/class-helpcenter-io-admin.php:878
 #: blocks/faq-section/index.js:131
 #: blocks/faq-section/index.js:409
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d question"
 msgid_plural "%d questions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-helpcenter-io-admin.php:830
+#: includes/class-helpcenter-io-admin.php:885
 msgid "Allowed"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:832
+#: includes/class-helpcenter-io-admin.php:887
 msgid "Allow here"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:849
+#: includes/class-helpcenter-io-admin.php:904
 msgid "Add FAQ structured data to pages with a FAQ section"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:851
+#: includes/class-helpcenter-io-admin.php:906
 msgid "Sections are drawn with JavaScript. This also prints their questions and answers as schema.org FAQPage data, so search engines and AI assistants can read them."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:865
+#: includes/class-helpcenter-io-admin.php:935
+msgid "This API key cannot manage subfolder hosting"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:937
+msgid "Open API keys"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:941
+msgid "Could not read subfolder hosting from HelpCenter.io"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:950
+msgid "Your plan does not include subfolder hosting"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:951
+msgid "Upgrade your HelpCenter.io plan to serve your help center from this site."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:959
+msgid "Your help center cannot be served from this site yet"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:971
+msgid "Your help center is not published yet"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:972
+msgid "Set up the path now if you like; the setup check passes once the help center is published in HelpCenter.io."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:979
+msgid "This site’s address starts with http://"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:980
+msgid "HelpCenter.io serves a help center from a subfolder over https only. Make sure this site answers on https before you check it."
+msgstr ""
+
+#. translators: 1: a page title, 2: a path, such as "/help".
+#: includes/class-helpcenter-io-admin.php:989
+#, php-format
+msgid "“%1$s” is at /%2$s"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:991
+msgid "Visitors see the help center at this address instead of that page."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:992
+msgid "While the help center is served at this path, visitors see it instead of that page. Choose another path to keep the page."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:998
+msgid "Subfolder hosting"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1000
+msgid "Live"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1000
+msgid "Testing"
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:1009
+#, php-format
+msgid "Your help center is live at %s. Its own address redirects here, and search engines index it here."
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:1015
+#, php-format
+msgid "Your help center answers at %s for testing, kept out of search engines. Nothing changes at its own address until you go live."
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:1021
+#, php-format
+msgid "Serve your help center from a path of this site, such as %s, instead of its own address. WordPress passes every request under that path to HelpCenter.io, so readers stay on your domain and search engines credit it with your articles."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1029
+msgid "Connect with an API key that may manage subfolder hosting to serve your help center from this site."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1045
+msgid "Use a different path"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1050
+msgid "A new path goes back to testing: the help center’s own address stops redirecting here until the new path passes its check and you go live again."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1051
+msgid "A new path needs its own setup check before it can go live."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1058
+msgid "Turn off subfolder hosting"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1080
+msgid "Run the setup check"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1081
+msgid "HelpCenter.io loads your help center through this site and checks its pages, cookies, forms and the proxy secret."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1102
+msgid "Setup check"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1104
+msgid "The setup check passed"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1104
+msgid "The setup check found something to fix"
+msgstr ""
+
+#. translators: %s: a span of time, such as "3 minutes".
+#: includes/class-helpcenter-io-admin.php:1106
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1112
+msgid "Check now"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1114
+msgid "Manage in HelpCenter.io"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1114
+msgid "Go live in HelpCenter.io"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1118
+msgid "Going live redirects your help center’s own address here and asks search engines to index it here. You decide that in HelpCenter.io, once the check passes."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1138
+msgid "robots.txt lists the help center’s sitemap"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1140
+msgid "View robots.txt"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1144
+msgid "Add the help center’s sitemap to robots.txt"
+msgstr ""
+
+#. translators: %s: a robots.txt line, such as "Sitemap: https://www.example.com/help/sitemap.xml".
+#: includes/class-helpcenter-io-admin.php:1146
+#, php-format
+msgid "This site’s robots.txt is a file WordPress does not write. Add this line to it: %s"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1162
+msgid "Does your host or a plugin cache pages?"
+msgstr ""
+
+#. translators: %s: a path pattern, such as "/help/*".
+#: includes/class-helpcenter-io-admin.php:1167
+#, php-format
+msgid "Help center pages carry each reader’s own session and form token, so they must never come from a page cache. This plugin marks them as not cacheable, which caching plugins and most hosts respect. A few host caches answer before WordPress runs and must be told to skip %s:"
+msgstr ""
+
+#. translators: %s: a path pattern, such as "/help/*".
+#: includes/class-helpcenter-io-admin.php:1181
+#, php-format
+msgid "To be sure, open a help center page in a private window, sign in to nothing, and check that the response headers do not show a cache hit (such as X-Cache: HIT or CF-Cache-Status: HIT) for %s."
+msgstr ""
+
+#. translators: %s: a path pattern, such as "/help/*".
+#: includes/class-helpcenter-io-admin.php:1203
+#, php-format
+msgid "Ask Kinsta support to bypass the server cache, and Edge Caching if it is on, for %s. Kinsta sets these rules for you; MyKinsta has no field for them."
+msgstr ""
+
+#. translators: %s: a path pattern, such as "/help/*".
+#: includes/class-helpcenter-io-admin.php:1205
+#, php-format
+msgid "Ask WP Engine support to exclude %s from the page cache, and from Edge Full Page Cache if it is on."
+msgstr ""
+
+#. translators: %s: a path pattern, such as "/help/*".
+#: includes/class-helpcenter-io-admin.php:1207
+#, php-format
+msgid "In Speed Optimizer → Caching, add %s under Exclude URLs from Caching."
+msgstr ""
+
+#. translators: %s: a path, such as "/help".
+#: includes/class-helpcenter-io-admin.php:1209
+#, php-format
+msgid "If Cloudflare caches your pages (Cache Everything, or APO), add a Cache Rule: URI Path starts with %s, then Bypass cache."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1210
+msgid "Caching plugins"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1210
+msgid "WP Rocket, W3 Total Cache, WP Super Cache, LiteSpeed Cache and others skip these pages on their own. Clear their cache once after saving the path, in case it still holds a page from before."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1226
+msgid "Path on this site"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1232
+msgid "Save and check"
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1232
+msgid "Start testing"
+msgstr ""
+
+#. translators: %s: this site's address, such as "https://www.example.com/".
+#: includes/class-helpcenter-io-admin.php:1238
+#, php-format
+msgid "The help center answers at %s followed by this path: lowercase letters, numbers and hyphens, such as help or docs. Saving serves it there for testing and runs the setup check."
+msgstr ""
+
+#. translators: %s: an address, such as "https://www.example.com/help".
+#: includes/class-helpcenter-io-admin.php:1301
+#, php-format
+msgid "Your help center is still served at %s. Connect again with an API key to manage subfolder hosting or turn it off: without one, this site cannot see a change made in HelpCenter.io and keeps serving the path."
+msgstr ""
+
+#: includes/class-helpcenter-io-admin.php:1313
 msgid "Connection"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:868
+#: includes/class-helpcenter-io-admin.php:1316
 msgid "Help center"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:880
+#: includes/class-helpcenter-io-admin.php:1328
 msgid "Design the widget in HelpCenter.io"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:881
+#: includes/class-helpcenter-io-admin.php:1329
 msgid "Disconnect"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:890
+#: includes/class-helpcenter-io-admin.php:1338
 msgid "Tips"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:893
+#: includes/class-helpcenter-io-admin.php:1341
 msgid "Open the widget from a menu"
 msgstr ""
 
 #. translators: 1: the link address to use, "#helpcenter". 2: a CSS class name, "hcio-open-widget".
-#: includes/class-helpcenter-io-admin.php:897
+#: includes/class-helpcenter-io-admin.php:1345
 #, php-format
 msgid "Add a Custom Link with the address %1$s. Any element with the class %2$s works too."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:904
+#: includes/class-helpcenter-io-admin.php:1352
 msgid "Open an article in the widget"
 msgstr ""
 
 #. translators: %s: the HTML attribute, "data-hc-article".
-#: includes/class-helpcenter-io-admin.php:908
+#: includes/class-helpcenter-io-admin.php:1356
 #, php-format
 msgid "Give a link to one of your articles the %s attribute and it opens in the widget instead of a new page."
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:914
+#: includes/class-helpcenter-io-admin.php:1362
 msgid "Page caching"
 msgstr ""
 
-#: includes/class-helpcenter-io-admin.php:915
+#: includes/class-helpcenter-io-admin.php:1363
 msgid "Clear your cache after changing these settings, so cached pages pick them up."
 msgstr ""
 
@@ -632,21 +902,21 @@ msgid "This API key does not reach a help center."
 msgstr ""
 
 #. translators: %s: the network error.
-#: includes/class-helpcenter-io-api.php:126
+#: includes/class-helpcenter-io-api.php:167
 #, php-format
 msgid "HelpCenter.io could not be reached: %s"
 msgstr ""
 
-#: includes/class-helpcenter-io-api.php:153
+#: includes/class-helpcenter-io-api.php:202
 msgid "HelpCenter.io did not accept this API key. Check that it was copied whole and has not been deleted."
 msgstr ""
 
-#: includes/class-helpcenter-io-api.php:157
+#: includes/class-helpcenter-io-api.php:206
 msgid "HelpCenter.io is receiving too many requests from this key. Try again in a minute."
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: includes/class-helpcenter-io-api.php:174
+#: includes/class-helpcenter-io-api.php:223
 #, php-format
 msgid "HelpCenter.io answered with an error (HTTP %d)."
 msgstr ""
@@ -655,11 +925,23 @@ msgstr ""
 #: includes/class-helpcenter-io-connection.php:154
 #: includes/class-helpcenter-io-connection.php:199
 #: includes/class-helpcenter-io-connection.php:256
+#: includes/class-helpcenter-io-subfolder.php:258
+#: includes/class-helpcenter-io-subfolder.php:286
+#: includes/class-helpcenter-io-subfolder.php:318
+#: includes/class-helpcenter-io-subfolder.php:355
 msgid "No API key is saved."
 msgstr ""
 
 #: includes/class-helpcenter-io-connection.php:282
 msgid "That FAQ section no longer exists."
+msgstr ""
+
+#: includes/class-helpcenter-io-proxy.php:435
+msgid "This address does not accept that kind of request."
+msgstr ""
+
+#: includes/class-helpcenter-io-proxy.php:436
+msgid "The help center could not be reached just now. Please try again in a moment."
 msgstr ""
 
 #: includes/class-helpcenter-io-rest.php:107
@@ -686,6 +968,64 @@ msgstr ""
 msgid "Help center sign-in"
 msgstr ""
 
+#: includes/class-helpcenter-io-subfolder.php:162
+msgid "Choose a path for your help center, such as help or docs."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:166
+msgid "Use lowercase letters, numbers and hyphens, with up to three parts separated by a slash, such as help or docs/v2."
+msgstr ""
+
+#. translators: %s: a path, such as "/wp-json".
+#: includes/class-helpcenter-io-subfolder.php:172
+#, php-format
+msgid "WordPress uses %s itself. Choose another path, such as help."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:420
+msgid "In HelpCenter.io, open Settings → API & webhooks → API keys and tick “Allow managing subfolder hosting” for the key this site uses. Only a Read & write key can have it, and only an Owner or Admin can tick it."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:422
+msgid "It belongs to an AI agent, and subfolder hosting needs a key of your own. Create one under Settings → API & webhooks → API keys in HelpCenter.io, tick “Allow managing subfolder hosting”, and connect with it."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:435
+msgid "This API key cannot manage subfolder hosting."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:444
+msgid "Another setup check of this help center is running, from this site or from HelpCenter.io. Wait a moment for it to finish, then check again."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:448
+msgid "HelpCenter.io runs at most 10 setup checks a minute for each help center."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:449
+msgid "HelpCenter.io is receiving too many requests from this API key."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:451
+msgid "Try again in a minute."
+msgstr ""
+
+#. translators: %d: a number of seconds.
+#: includes/class-helpcenter-io-subfolder.php:454
+#, php-format
+msgid "Try again in %d second."
+msgid_plural "Try again in %d seconds."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-helpcenter-io-subfolder.php:491
+msgid "HelpCenter.io did not return the setup check. Try again in a minute."
+msgstr ""
+
+#: includes/class-helpcenter-io-subfolder.php:507
+msgid "HelpCenter.io answered in a way this plugin does not understand. Update the plugin, then try again."
+msgstr ""
+
 #: assets/admin.js:47
 msgid "Copied"
 msgstr ""
@@ -700,6 +1040,14 @@ msgstr ""
 
 #: assets/admin.js:92
 msgid "Disconnect HelpCenter.io? The widget and FAQ sections stop showing on this site until you connect again."
+msgstr ""
+
+#: assets/admin.js:103
+msgid "Turn off subfolder hosting? Your help center stops answering on this site, and its own address serves it again. Search engines move back to that address over the next weeks."
+msgstr ""
+
+#: assets/admin.js:104
+msgid "Turn off subfolder hosting? Your help center stops answering on this site."
 msgstr ""
 
 #: blocks/faq-section/index.js:174

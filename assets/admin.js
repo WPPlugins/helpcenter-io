@@ -95,8 +95,24 @@
 		} );
 	}
 
+	var subfolderOff = document.getElementById( 'hcio-form-subfolder-off' );
+	if ( subfolderOff ) {
+		subfolderOff.addEventListener( 'submit', function ( event ) {
+			var button = document.querySelector( 'button[form="hcio-form-subfolder-off"]' );
+			var message = button && '1' === button.dataset.hcioLive
+				? __( 'Turn off subfolder hosting? Your help center stops answering on this site, and its own address serves it again. Search engines move back to that address over the next weeks.', 'helpcenter-io' )
+				: __( 'Turn off subfolder hosting? Your help center stops answering on this site.', 'helpcenter-io' );
+
+			// eslint-disable-next-line no-alert
+			if ( ! window.confirm( message ) ) {
+				event.preventDefault();
+			}
+		} );
+	}
+
 	// One click, one request: these buttons call HelpCenter.io.
-	document.querySelectorAll( 'form[id^="hcio-form-"], .hcio-connect form' ).forEach( function ( form ) {
+	// The setup check can take a while: it loads pages through this site.
+	document.querySelectorAll( 'form[id^="hcio-form-"], .hcio-connect form, .hcio-subfolder__form' ).forEach( function ( form ) {
 		form.addEventListener( 'submit', function ( event ) {
 			if ( event.defaultPrevented ) {
 				return;

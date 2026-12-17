@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Every call returns the decoded body, or a WP_Error whose message is the
  * one HelpCenter.io gave. The key is the one an Owner or Admin issued under
- * Settings → API keys; it reaches exactly one help center.
+ * Settings → API & webhooks → API keys; it reaches exactly one help center.
  */
 final class HelpCenter_IO_Api {
 
@@ -90,12 +90,53 @@ final class HelpCenter_IO_Api {
 	}
 
 	/**
-	 * @param array<string, mixed>|null $data JSON body.
+	 * Where subfolder hosting stands, and what the proxy needs: the body's
+	 * `subfolder_hosting` object. Every subfolder call needs the key to hold
+	 * `subfolder.manage` ("Allow managing subfolder hosting"), or it answers
+	 * `insufficient_scope`.
+	 *
 	 * @return array<string, mixed>|WP_Error
 	 */
-	private function request( string $method, string $path, ?array $data = null ) {
+	public function subfolder_hosting() {
+		return $this->request( 'GET', '/subfolder-hosting' );
+	}
+
+	/**
+	 * Save the address the help center is served at, in testing.
+	 *
+	 * @param string $address Such as `https://www.example.com/help`.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function save_subfolder_address( string $address ) {
+		return $this->request( 'PUT', '/subfolder-hosting', array( 'address' => $address ) );
+	}
+
+	/**
+	 * Run the setup check through this site. HelpCenter.io requests the
+	 * address several times while this call waits, so it gets a long timeout.
+	 *
+	 * @return array<string, mixed>|WP_Error The body: `check` and `subfolder_hosting`.
+	 */
+	public function check_subfolder() {
+		return $this->request( 'POST', '/subfolder-hosting/check', null, 60 );
+	}
+
+	/**
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public function remove_subfolder() {
+		return $this->request( 'DELETE', '/subfolder-hosting' );
+	}
+
+	/**
+	 * @param array<string, mixed>|null $data    JSON body.
+	 * @param int                       $timeout Seconds to wait for the answer.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	private function request( string $method, string $path, ?array $data = null, int $timeout = 10 ) {
 		$args = array(
 			'method'  => $method,
+			'timeout' => $timeout,
 			'headers' => array(
 				'apikey' => $this->api_key,
 				'Accept' => 'application/json',
@@ -135,13 +176,21 @@ final class HelpCenter_IO_Api {
 			return $body;
 		}
 
+		$data = array(
+			'status' => $status,
+			'body'   => $body,
+		);
+
+		// A refusal that says when to come back (429, Retry-After in seconds).
+		$retry_after = wp_remote_retrieve_header( $response, 'retry-after' );
+		if ( is_string( $retry_after ) && ctype_digit( trim( $retry_after ) ) ) {
+			$data['retry_after'] = (int) trim( $retry_after );
+		}
+
 		return new WP_Error(
 			isset( $body['code'] ) && is_string( $body['code'] ) ? 'helpcenter_io_' . $body['code'] : 'helpcenter_io_http_' . $status,
 			self::error_message( $status, $body ),
-			array(
-				'status' => $status,
-				'body'   => $body,
-			)
+			$data
 		);
 	}
 

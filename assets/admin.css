@@ -83,6 +83,10 @@
 	background: var(--hcio-ok-soft);
 	color: #007017;
 }
+.hcio-pill--testing {
+	background: var(--hcio-warning-soft);
+	color: #7a5b00;
+}
 
 .hcio-dot {
 	width: 7px;
@@ -815,4 +819,117 @@
 
 .hcio-copy.is-copied {
 	color: #007017;
+}
+
+/* Subfolder hosting. */
+.hcio-subfolder .hcio-checklist + .hcio-checklist {
+	margin-top: 12px;
+}
+
+.hcio-subfolder__check {
+	margin-top: 20px;
+}
+
+.hcio-subfolder__check h3 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.hcio-subfolder__check h3 .hcio-meta {
+	display: inline;
+	margin-left: 6px;
+	font-weight: 400;
+}
+
+.hcio-subfolder__check .hcio-checklist {
+	margin-top: 10px;
+}
+
+.hcio-subfolder__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.hcio-subfolder__check .description {
+	margin: 10px 0 0;
+	color: var(--hcio-muted);
+	max-width: 68ch;
+}
+
+.hcio-subfolder__form {
+	margin-top: 18px;
+}
+
+.hcio-subfolder__form > label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.hcio-subfolder__form .description {
+	margin-top: 6px;
+	max-width: 68ch;
+}
+
+.hcio-prefixed {
+	display: flex;
+	flex: 1 1 320px;
+	min-width: 0;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.hcio-prefixed:focus-within {
+	border-color: var(--hcio-accent);
+	box-shadow: 0 0 0 1px var(--hcio-accent);
+}
+
+.hcio-prefixed__base {
+	display: flex;
+	align-items: center;
+	padding: 0 2px 0 10px;
+	max-width: 60%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	direction: rtl;
+	color: var(--hcio-muted);
+	background: #f6f7f7;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+}
+
+.hcio .hcio-prefixed input[type="text"] {
+	flex: 1 1 auto;
+	min-width: 80px;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	outline: 0;
+	padding-left: 2px;
+}
+
+.hcio-subfolder .hcio-alt {
+	margin-top: 20px;
+	padding-top: 14px;
+}
+
+.hcio-subfolder .hcio-alt .hcio-subfolder__form {
+	margin-top: 12px;
+}
+
+.hcio-subfolder .hcio-tips {
+	margin: 8px 0 0;
+}
+
+.hcio-subfolder__off {
+	margin-top: 20px;
+	padding-top: 14px;
+	border-top: 1px solid var(--hcio-line);
 }

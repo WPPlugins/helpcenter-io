@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * HelpCenter.io's JWT single sign-on, with WordPress as the identity provider.
  *
- * Two ways in, one shared secret (HelpCenter.io → Settings → Single sign-on):
+ * Two ways in, one shared secret (HelpCenter.io → Settings → Access & security → Single sign-on):
  *  - the widget: a signed-in user's page carries a token, and the widget asks
  *    for a fresh one (`/wp-json/helpcenter-io/v1/token`) for every request,
  *    because HelpCenter.io accepts each token once;

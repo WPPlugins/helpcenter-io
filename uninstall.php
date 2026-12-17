@@ -8,14 +8,16 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 /**
- * Forget this site's HelpCenter.io settings, credentials and cached sections.
+ * Forget this site's HelpCenter.io settings, credentials, subfolder hosting and cached sections.
  */
 function helpcenter_io_uninstall_site(): void {
 	global $wpdb;
 
-	foreach ( array( 'helpcenter_io_settings', 'helpcenter_io_api_key', 'helpcenter_io_sso_secret', 'helpcenter_io_connection' ) as $option ) {
+	foreach ( array( 'helpcenter_io_settings', 'helpcenter_io_api_key', 'helpcenter_io_sso_secret', 'helpcenter_io_connection', 'helpcenter_io_subfolder', 'helpcenter_io_subfolder_secret', 'helpcenter_io_subfolder_check' ) as $option ) {
 		delete_option( $option );
 	}
+
+	wp_clear_scheduled_hook( 'helpcenter_io_subfolder_refresh' );
 
 	delete_transient( 'helpcenter_io_faq_sections' );
 

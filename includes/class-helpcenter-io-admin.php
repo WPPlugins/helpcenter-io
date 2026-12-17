@@ -28,6 +28,9 @@ final class HelpCenter_IO_Admin {
 		'allow_site',
 		'allow_faq',
 		'save',
+		'subfolder_save',
+		'subfolder_check',
+		'subfolder_off',
 	);
 
 	public static function register(): void {
@@ -149,6 +152,9 @@ final class HelpCenter_IO_Admin {
 			self::back( 'error', $refreshed->get_error_message() );
 		}
 
+		// What the new key may do, not what the last one could.
+		HelpCenter_IO_Subfolder::refresh();
+
 		/* translators: %s: the help center's name. */
 		$connected = sprintf( __( 'Connected to %s.', 'helpcenter-io' ), (string) ( $site['name'] ?? $site['subdomain'] ?? '' ) );
 
@@ -198,6 +204,9 @@ final class HelpCenter_IO_Admin {
 		if ( is_wp_error( $result ) ) {
 			self::back( 'error', $result->get_error_message() );
 		}
+
+		// A failure here is shown on the Subfolder hosting card.
+		HelpCenter_IO_Subfolder::refresh();
 
 		self::back( 'success', __( 'Checked with HelpCenter.io.', 'helpcenter-io' ) );
 	}
@@ -286,6 +295,66 @@ final class HelpCenter_IO_Admin {
 		self::back( 'success', __( 'Settings saved.', 'helpcenter-io' ) );
 	}
 
+	public static function handle_subfolder_save(): void {
+		self::verify( 'subfolder_save' );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		$path = isset( $_POST['path'] ) ? sanitize_text_field( wp_unslash( $_POST['path'] ) ) : '';
+
+		self::subfolder_checked( HelpCenter_IO_Subfolder::save( $path ) );
+	}
+
+	public static function handle_subfolder_check(): void {
+		self::verify( 'subfolder_check' );
+
+		self::subfolder_checked( HelpCenter_IO_Subfolder::check() );
+	}
+
+	public static function handle_subfolder_off(): void {
+		self::verify( 'subfolder_off' );
+
+		$result = HelpCenter_IO_Subfolder::turn_off();
+		if ( is_wp_error( $result ) ) {
+			self::back( 'error', HelpCenter_IO_Subfolder::error_message( $result ) );
+		}
+
+		self::back( 'success', __( 'Subfolder hosting is off. Your help center answers at its own address again.', 'helpcenter-io' ) );
+	}
+
+	/**
+	 * Back to the screen after a setup check, saying how it went.
+	 *
+	 * @param array<string, mixed>|WP_Error $check From HelpCenter_IO_Subfolder::check().
+	 */
+	private static function subfolder_checked( $check ): void {
+		$address = (string) HelpCenter_IO_Subfolder::state()['address'];
+
+		if ( is_wp_error( $check ) ) {
+			// The path is saved and served; only its check has to wait.
+			if ( HelpCenter_IO_Subfolder::is_not_now( $check ) && HelpCenter_IO_Subfolder::is_serving() ) {
+				/* translators: 1: an address, such as "https://www.example.com/help". 2: why the check did not run, and when to try again. */
+				self::back( 'warning', sprintf( __( 'Your help center answers at %1$s. The setup check did not run: %2$s', 'helpcenter-io' ), $address, HelpCenter_IO_Subfolder::error_message( $check ) ) );
+			}
+			self::back( 'error', HelpCenter_IO_Subfolder::error_message( $check ) );
+		}
+
+		if ( empty( $check['passed'] ) ) {
+			self::back(
+				'warning',
+				/* translators: %s: an address, such as "https://www.example.com/help". */
+				sprintf( __( 'Your help center answers at %s, but the setup check found something to fix. See Subfolder hosting below.', 'helpcenter-io' ), $address )
+			);
+		}
+
+		if ( 'live' === HelpCenter_IO_Subfolder::state()['status'] ) {
+			/* translators: %s: an address, such as "https://www.example.com/help". */
+			self::back( 'success', sprintf( __( 'The setup check passed. Your help center is live at %s.', 'helpcenter-io' ), $address ) );
+		}
+
+		/* translators: %s: an address, such as "https://www.example.com/help". */
+		self::back( 'success', sprintf( __( 'The setup check passed. Your help center answers at %s; go live in HelpCenter.io when you are ready.', 'helpcenter-io' ), $address ) );
+	}
+
 	private static function verify( string $action ): void {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'You are not allowed to change HelpCenter.io settings.', 'helpcenter-io' ), '', array( 'response' => 403 ) );
@@ -297,7 +366,7 @@ final class HelpCenter_IO_Admin {
 	/**
 	 * Back to the screen, with a notice for this user.
 	 *
-	 * @param string $type    `success` or `error`.
+	 * @param string $type    `success`, `warning` or `error`.
 	 * @param string $message What to say.
 	 */
 	private static function back( string $type, string $message ): void {
@@ -335,17 +404,24 @@ final class HelpCenter_IO_Admin {
 			}
 		}
 
+		// Its failures are the Subfolder hosting card's to explain.
+		if ( $connected && (int) HelpCenter_IO_Subfolder::state()['refreshed_at'] < time() - MINUTE_IN_SECONDS ) {
+			HelpCenter_IO_Subfolder::refresh();
+		}
+
 		echo '<div class="wrap hcio">';
 		self::header( $connected, $manual );
 		self::flash();
 
 		if ( ! $connected && ! $manual ) {
+			self::still_serving_notice();
 			self::connect_screen();
 		} else {
 			echo '<div class="hcio-layout"><div class="hcio-main">';
 			self::status_card( $connected );
 			self::settings_form( $connected );
 			self::faq_card( $connected );
+			self::subfolder_card( $connected );
 			echo '</div><aside class="hcio-aside">';
 			self::connection_card( $connected );
 			self::tips_card();
@@ -394,7 +470,7 @@ final class HelpCenter_IO_Admin {
 	private static function print_notice( string $type, string $message ): void {
 		printf(
 			'<div class="notice notice-%1$s is-dismissible hcio-notice"><p>%2$s</p></div>',
-			'success' === $type ? 'success' : 'error',
+			in_array( $type, array( 'success', 'warning', 'info' ), true ) ? esc_attr( $type ) : 'error',
 			esc_html( $message )
 		);
 	}
@@ -414,7 +490,7 @@ final class HelpCenter_IO_Admin {
 						<?php
 						printf(
 							/* translators: %s: link to the HelpCenter.io dashboard. */
-							esc_html__( 'In %s, go to Settings → API keys.', 'helpcenter-io' ),
+							esc_html__( 'In %s, go to Settings → API & webhooks → API keys.', 'helpcenter-io' ),
 							'<a href="' . esc_url( HelpCenter_IO_Environment::dashboard_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'HelpCenter.io', 'helpcenter-io' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'helpcenter-io' ) . '</span></a>'
 						);
 						?>
@@ -497,9 +573,10 @@ final class HelpCenter_IO_Admin {
 					'state'  => 'error',
 					/* translators: %s: this website's host name. */
 					'title'  => sprintf( __( '%s is not allowed to show the widget yet', 'helpcenter-io' ), $host ),
-					'detail' => __( 'This API key can only read. Add this site under Settings → Embedding origins in HelpCenter.io, or connect with a Read & write key to do it from here.', 'helpcenter-io' ),
-					'link'   => array( HelpCenter_IO_Connection::dashboard_url( 'settings' ), __( 'Open Settings', 'helpcenter-io' ) ),
-					'copy'   => $host,
+					'detail' => __( 'This API key can only read. Add this site under Settings → Access & security → Embedding origins in HelpCenter.io, or connect with a Read & write key to do it from here.', 'helpcenter-io' ),
+					'link'   => array( HelpCenter_IO_Connection::dashboard_url( 'settings/access#embedding' ), __( 'Open Embedding origins', 'helpcenter-io' ) ),
+					'copy'       => $host,
+					'copy_label' => __( 'Copy host', 'helpcenter-io' ),
 				);
 			}
 
@@ -542,9 +619,10 @@ final class HelpCenter_IO_Admin {
 				'state'  => 'warning',
 				/* translators: %s: this website's host name. */
 				'title'  => sprintf( __( 'Make sure %s may show the widget', 'helpcenter-io' ), $host ),
-				'detail' => __( 'In HelpCenter.io, add this host under Settings → Embedding origins. Each FAQ section also needs it under Display on URLs.', 'helpcenter-io' ),
-				'link'   => array( HelpCenter_IO_Environment::dashboard_url(), __( 'Open HelpCenter.io', 'helpcenter-io' ) ),
-				'copy'   => $host,
+				'detail' => __( 'In HelpCenter.io, add this host under Settings → Access & security → Embedding origins. Each FAQ section also needs it under Display on URLs.', 'helpcenter-io' ),
+				'link'       => array( HelpCenter_IO_Environment::dashboard_url(), __( 'Open HelpCenter.io', 'helpcenter-io' ) ),
+				'copy'       => $host,
+				'copy_label' => __( 'Copy host', 'helpcenter-io' ),
 			);
 		}
 
@@ -582,30 +660,7 @@ final class HelpCenter_IO_Admin {
 				);
 				?>
 			</p>
-			<ul class="hcio-checklist">
-				<?php foreach ( $items as $item ) : ?>
-					<li class="hcio-check hcio-check--<?php echo esc_attr( $item['state'] ); ?>">
-						<span class="hcio-check__icon" aria-hidden="true"></span>
-						<div class="hcio-check__body">
-							<strong><?php echo esc_html( $item['title'] ); ?></strong>
-							<?php if ( '' !== $item['detail'] ) : ?>
-								<span><?php echo esc_html( $item['detail'] ); ?></span>
-							<?php endif; ?>
-						</div>
-						<div class="hcio-check__actions">
-							<?php if ( isset( $item['action'] ) ) : ?>
-								<button type="submit" form="hcio-form-<?php echo esc_attr( str_replace( '_', '-', $item['action'][0] ) ); ?>" class="button button-primary"><?php echo esc_html( $item['action'][1] ); ?></button>
-							<?php endif; ?>
-							<?php if ( isset( $item['copy'] ) ) : ?>
-								<button type="button" class="button hcio-copy" data-copy="<?php echo esc_attr( $item['copy'] ); ?>"><?php esc_html_e( 'Copy host', 'helpcenter-io' ); ?></button>
-							<?php endif; ?>
-							<?php if ( isset( $item['link'] ) ) : ?>
-								<?php self::external_link( $item['link'][0], $item['link'][1], 'button' ); ?>
-							<?php endif; ?>
-						</div>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			<?php self::checklist( $items ); ?>
 		</section>
 		<?php
 	}
@@ -725,8 +780,8 @@ final class HelpCenter_IO_Admin {
 						<input type="password" id="hcio-sso-secret" name="helpcenter_io[sso_secret]" autocomplete="new-password" spellcheck="false"
 							placeholder="<?php echo esc_attr( '' === $secret ? __( 'Paste the shared secret', 'helpcenter-io' ) : sprintf( /* translators: %s: last four characters of the saved secret. */ __( 'Saved, ends in %s. Paste a new one to replace it.', 'helpcenter-io' ), HelpCenter_IO_Settings::last_four( $secret ) ) ); ?>">
 						<p class="description">
-							<?php esc_html_e( 'Copy it from Settings → Single sign-on in HelpCenter.io. It stays on this server and signs a fresh token for each request.', 'helpcenter-io' ); ?>
-							<?php self::external_link( HelpCenter_IO_Connection::dashboard_url( 'settings' ), __( 'Open Single sign-on', 'helpcenter-io' ) ); ?>
+							<?php esc_html_e( 'Copy it from Settings → Access & security → Single sign-on in HelpCenter.io. It stays on this server and signs a fresh token for each request.', 'helpcenter-io' ); ?>
+							<?php self::external_link( HelpCenter_IO_Connection::dashboard_url( 'settings/access#single-sign-on' ), __( 'Open Single sign-on', 'helpcenter-io' ) ); ?>
 						</p>
 					</div>
 
@@ -857,6 +912,399 @@ final class HelpCenter_IO_Admin {
 		<?php
 	}
 
+	/**
+	 * Subfolder hosting: the help center served at a path of this site, with
+	 * this plugin as its proxy. Saving a path, checking it and turning it off
+	 * happen here; going live stays in HelpCenter.io, where its owner sees
+	 * what it changes.
+	 */
+	private static function subfolder_card( bool $connected ): void {
+		$state   = HelpCenter_IO_Subfolder::state();
+		$serving = HelpCenter_IO_Subfolder::is_serving( $state );
+		$live    = 'live' === $state['status'];
+		$error   = is_array( $state['error'] ) ? $state['error'] : null;
+		$key_fix = null !== $error ? HelpCenter_IO_Subfolder::key_fix( (string) ( $error['code'] ?? '' ) ) : null;
+		$scope   = null !== $key_fix;
+		$path    = HelpCenter_IO_Subfolder::path();
+		$items   = array();
+
+		if ( null !== $error ) {
+			$items[] = $scope
+				? array(
+					'state'  => 'error',
+					'title'  => __( 'This API key cannot manage subfolder hosting', 'helpcenter-io' ),
+					'detail' => $key_fix,
+					'link'   => array( HelpCenter_IO_Connection::dashboard_url( 'settings/api#api-keys' ), __( 'Open API keys', 'helpcenter-io' ) ),
+				)
+				: array(
+					'state'  => 'warning',
+					'title'  => __( 'Could not read subfolder hosting from HelpCenter.io', 'helpcenter-io' ),
+					'detail' => (string) $error['message'],
+				);
+		}
+
+		if ( ! $serving && ! $scope ) {
+			if ( ! $state['included_in_plan'] ) {
+				$items[] = array(
+					'state'  => 'error',
+					'title'  => __( 'Your plan does not include subfolder hosting', 'helpcenter-io' ),
+					'detail' => __( 'Upgrade your HelpCenter.io plan to serve your help center from this site.', 'helpcenter-io' ),
+					'link'   => array( HelpCenter_IO_Environment::dashboard_url( 'account/billing' ), __( 'See plans', 'helpcenter-io' ) ),
+				);
+			}
+
+			foreach ( (array) $state['blockers'] as $blocker ) {
+				$items[] = array(
+					'state'  => 'error',
+					'title'  => __( 'Your help center cannot be served from this site yet', 'helpcenter-io' ),
+					'detail' => (string) $blocker,
+					'link'   => array( HelpCenter_IO_Connection::dashboard_url( false !== stripos( (string) $blocker, 'JS-only' ) ? 'settings/access#embedding' : 'settings/general#visibility' ), __( 'Open Settings', 'helpcenter-io' ) ),
+				);
+			}
+		}
+
+		$can_save = $connected && ! $scope && ( $serving || ( $state['included_in_plan'] && array() === $state['blockers'] ) );
+
+		if ( $can_save && ! $state['published'] ) {
+			$items[] = array(
+				'state'  => 'warning',
+				'title'  => __( 'Your help center is not published yet', 'helpcenter-io' ),
+				'detail' => __( 'Set up the path now if you like; the setup check passes once the help center is published in HelpCenter.io.', 'helpcenter-io' ),
+			);
+		}
+
+		if ( $can_save && 'https' !== wp_parse_url( (string) home_url( '/' ), PHP_URL_SCHEME ) ) {
+			$items[] = array(
+				'state'  => 'warning',
+				'title'  => __( 'This site’s address starts with http://', 'helpcenter-io' ),
+				'detail' => __( 'HelpCenter.io serves a help center from a subfolder over https only. Make sure this site answers on https before you check it.', 'helpcenter-io' ),
+			);
+		}
+
+		$hidden = $can_save ? HelpCenter_IO_Subfolder::content_at( $path ) : null;
+		if ( null !== $hidden ) {
+			$items[] = array(
+				'state'  => 'warning',
+				/* translators: 1: a page title, 2: a path, such as "/help". */
+				'title'  => sprintf( __( '“%1$s” is at /%2$s', 'helpcenter-io' ), get_the_title( $hidden ), $path ),
+				'detail' => $serving
+					? __( 'Visitors see the help center at this address instead of that page.', 'helpcenter-io' )
+					: __( 'While the help center is served at this path, visitors see it instead of that page. Choose another path to keep the page.', 'helpcenter-io' ),
+			);
+		}
+		?>
+		<section class="hcio-card hcio-subfolder" id="hcio-subfolder" aria-labelledby="hcio-subfolder-title">
+			<div class="hcio-card__head">
+				<h2 id="hcio-subfolder-title"><?php esc_html_e( 'Subfolder hosting', 'helpcenter-io' ); ?></h2>
+				<?php if ( $serving ) : ?>
+					<span class="hcio-pill <?php echo $live ? 'hcio-pill--ok' : 'hcio-pill--testing'; ?>"><span class="hcio-dot" aria-hidden="true"></span><?php echo esc_html( $live ? __( 'Live', 'helpcenter-io' ) : __( 'Testing', 'helpcenter-io' ) ); ?></span>
+				<?php endif; ?>
+			</div>
+
+			<p class="hcio-card__lede">
+				<?php
+				if ( $serving && $live ) {
+					printf(
+						/* translators: %s: an address, such as "https://www.example.com/help". */
+						esc_html__( 'Your help center is live at %s. Its own address redirects here, and search engines index it here.', 'helpcenter-io' ),
+						'<a href="' . esc_url( (string) $state['address'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( (string) $state['address'] ) . '</a>'
+					);
+				} elseif ( $serving ) {
+					printf(
+						/* translators: %s: an address, such as "https://www.example.com/help". */
+						esc_html__( 'Your help center answers at %s for testing, kept out of search engines. Nothing changes at its own address until you go live.', 'helpcenter-io' ),
+						'<a href="' . esc_url( (string) $state['address'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( (string) $state['address'] ) . '</a>'
+					);
+				} else {
+					printf(
+						/* translators: %s: an address, such as "https://www.example.com/help". */
+						esc_html__( 'Serve your help center from a path of this site, such as %s, instead of its own address. WordPress passes every request under that path to HelpCenter.io, so readers stay on your domain and search engines credit it with your articles.', 'helpcenter-io' ),
+						'<code>' . esc_html( HelpCenter_IO_Subfolder::address_for( HelpCenter_IO_Subfolder::DEFAULT_PATH ) ) . '</code>'
+					);
+				}
+				?>
+			</p>
+
+			<?php if ( ! $connected ) : ?>
+				<p class="hcio-empty"><?php esc_html_e( 'Connect with an API key that may manage subfolder hosting to serve your help center from this site.', 'helpcenter-io' ); ?></p>
+			<?php endif; ?>
+
+			<?php self::checklist( $items ); ?>
+
+			<?php if ( $serving ) : ?>
+				<?php self::subfolder_check( $state ); ?>
+			<?php elseif ( $can_save ) : ?>
+				<?php self::subfolder_path_form( $path, false ); ?>
+			<?php endif; ?>
+
+			<?php if ( $serving ) : ?>
+				<?php self::subfolder_search_engines( $state ); ?>
+				<?php self::page_cache_help( (string) $state['prefix'] ); ?>
+				<?php if ( $can_save ) : ?>
+					<details class="hcio-alt">
+						<summary><?php esc_html_e( 'Use a different path', 'helpcenter-io' ); ?></summary>
+						<p>
+							<?php
+							echo esc_html(
+								$live
+									? __( 'A new path goes back to testing: the help center’s own address stops redirecting here until the new path passes its check and you go live again.', 'helpcenter-io' )
+									: __( 'A new path needs its own setup check before it can go live.', 'helpcenter-io' )
+							);
+							?>
+						</p>
+						<?php self::subfolder_path_form( $path, true ); ?>
+					</details>
+					<div class="hcio-subfolder__off">
+						<button type="submit" form="hcio-form-subfolder-off" class="button-link hcio-danger" data-hcio-live="<?php echo $live ? '1' : '0'; ?>"><?php esc_html_e( 'Turn off subfolder hosting', 'helpcenter-io' ); ?></button>
+					</div>
+				<?php endif; ?>
+			<?php endif; ?>
+		</section>
+		<?php
+	}
+
+	/**
+	 * The last setup check, and what to do next: check again, go live.
+	 *
+	 * @param array<string, mixed> $state The subfolder state.
+	 */
+	private static function subfolder_check( array $state ): void {
+		$check  = HelpCenter_IO_Subfolder::last_check();
+		$live   = 'live' === $state['status'];
+		$passed = null !== $check && ! empty( $check['passed'] );
+		$items  = array();
+
+		if ( null === $check ) {
+			$items[] = array(
+				'state'  => 'pending',
+				'title'  => __( 'Run the setup check', 'helpcenter-io' ),
+				'detail' => __( 'HelpCenter.io loads your help center through this site and checks its pages, cookies, forms and the proxy secret.', 'helpcenter-io' ),
+			);
+		} else {
+			$states = array(
+				'pass' => 'ok',
+				'warn' => 'warning',
+				'fail' => 'error',
+			);
+			foreach ( (array) $check['checks'] as $step ) {
+				$items[] = array(
+					'state'  => $states[ $step['status'] ] ?? 'error',
+					'title'  => (string) $step['title'],
+					'detail' => (string) $step['detail'],
+				);
+			}
+		}
+		?>
+		<div class="hcio-subfolder__check">
+			<h3>
+				<?php
+				if ( null === $check ) {
+					esc_html_e( 'Setup check', 'helpcenter-io' );
+				} else {
+					echo esc_html( $passed ? __( 'The setup check passed', 'helpcenter-io' ) : __( 'The setup check found something to fix', 'helpcenter-io' ) );
+					/* translators: %s: a span of time, such as "3 minutes". */
+					echo ' <span class="hcio-meta">' . esc_html( sprintf( __( '%s ago', 'helpcenter-io' ), human_time_diff( (int) $check['at'] ) ) ) . '</span>';
+				}
+				?>
+			</h3>
+			<?php self::checklist( $items ); ?>
+			<div class="hcio-subfolder__actions">
+				<button type="submit" form="hcio-form-subfolder-check" class="button<?php echo $passed ? '' : ' button-primary'; ?>"><?php echo esc_html( null === $check ? __( 'Check now', 'helpcenter-io' ) : __( 'Check again', 'helpcenter-io' ) ); ?></button>
+				<?php if ( '' !== $state['settings_url'] ) : ?>
+					<?php self::external_link( (string) $state['settings_url'], $live ? __( 'Manage in HelpCenter.io', 'helpcenter-io' ) : __( 'Go live in HelpCenter.io', 'helpcenter-io' ), $passed && ! $live ? 'button button-primary' : 'button' ); ?>
+				<?php endif; ?>
+			</div>
+			<?php if ( ! $live ) : ?>
+				<p class="description"><?php esc_html_e( 'Going live redirects your help center’s own address here and asks search engines to index it here. You decide that in HelpCenter.io, once the check passes.', 'helpcenter-io' ); ?></p>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * robots.txt: search engines find the help center's sitemap through it.
+	 *
+	 * @param array<string, mixed> $state The subfolder state.
+	 */
+	private static function subfolder_search_engines( array $state ): void {
+		$line = HelpCenter_IO_Subfolder::sitemap_line();
+		if ( '' === $line ) {
+			return;
+		}
+
+		$item = HelpCenter_IO_Subfolder::wordpress_serves_robots_txt()
+			? array(
+				'state'  => 'ok',
+				'title'  => __( 'robots.txt lists the help center’s sitemap', 'helpcenter-io' ),
+				'detail' => $line,
+				'link'   => array( home_url( '/robots.txt' ), __( 'View robots.txt', 'helpcenter-io' ) ),
+			)
+			: array(
+				'state'  => 'warning',
+				'title'  => __( 'Add the help center’s sitemap to robots.txt', 'helpcenter-io' ),
+				/* translators: %s: a robots.txt line, such as "Sitemap: https://www.example.com/help/sitemap.xml". */
+				'detail' => sprintf( __( 'This site’s robots.txt is a file WordPress does not write. Add this line to it: %s', 'helpcenter-io' ), $line ),
+				'copy'   => $line,
+			);
+
+		self::checklist( array( $item ) );
+	}
+
+	/**
+	 * Which page caches need to be told to leave the help center alone.
+	 *
+	 * @param string $prefix The path prefix, such as `/help`.
+	 */
+	private static function page_cache_help( string $prefix ): void {
+		$pattern = $prefix . '/*';
+		?>
+		<details class="hcio-alt">
+			<summary><?php esc_html_e( 'Does your host or a plugin cache pages?', 'helpcenter-io' ); ?></summary>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: a path pattern, such as "/help/*". */
+					esc_html__( 'Help center pages carry each reader’s own session and form token, so they must never come from a page cache. This plugin marks them as not cacheable, which caching plugins and most hosts respect. A few host caches answer before WordPress runs and must be told to skip %s:', 'helpcenter-io' ),
+					'<code>' . esc_html( $pattern ) . '</code>'
+				);
+				?>
+			</p>
+			<ul class="hcio-tips">
+				<?php foreach ( self::cache_hosts( $prefix ) as $host => $how ) : ?>
+					<li><strong><?php echo esc_html( $host ); ?></strong> <?php echo esc_html( $how ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: a path pattern, such as "/help/*". */
+					esc_html__( 'To be sure, open a help center page in a private window, sign in to nothing, and check that the response headers do not show a cache hit (such as X-Cache: HIT or CF-Cache-Status: HIT) for %s.', 'helpcenter-io' ),
+					'<code>' . esc_html( $pattern ) . '</code>'
+				);
+				?>
+			</p>
+		</details>
+		<?php
+	}
+
+	/**
+	 * What each common host or caching plugin needs for the help center's
+	 * path. Kinsta and WP Engine keep custom exclusions with their support
+	 * teams, not in their dashboards.
+	 *
+	 * @param string $prefix The path prefix, such as `/help`.
+	 * @return array<string, string>
+	 */
+	private static function cache_hosts( string $prefix ): array {
+		$pattern = $prefix . '/*';
+
+		return array(
+			/* translators: %s: a path pattern, such as "/help/*". */
+			'Kinsta'     => sprintf( __( 'Ask Kinsta support to bypass the server cache, and Edge Caching if it is on, for %s. Kinsta sets these rules for you; MyKinsta has no field for them.', 'helpcenter-io' ), $pattern ),
+			/* translators: %s: a path pattern, such as "/help/*". */
+			'WP Engine'  => sprintf( __( 'Ask WP Engine support to exclude %s from the page cache, and from Edge Full Page Cache if it is on.', 'helpcenter-io' ), $pattern ),
+			/* translators: %s: a path pattern, such as "/help/*". */
+			'SiteGround' => sprintf( __( 'In Speed Optimizer → Caching, add %s under Exclude URLs from Caching.', 'helpcenter-io' ), $pattern ),
+			/* translators: %s: a path, such as "/help". */
+			'Cloudflare' => sprintf( __( 'If Cloudflare caches your pages (Cache Everything, or APO), add a Cache Rule: URI Path starts with %s, then Bypass cache.', 'helpcenter-io' ), $prefix ),
+			__( 'Caching plugins', 'helpcenter-io' ) => __( 'WP Rocket, W3 Total Cache, WP Super Cache, LiteSpeed Cache and others skip these pages on their own. Clear their cache once after saving the path, in case it still holds a page from before.', 'helpcenter-io' ),
+		);
+	}
+
+	/**
+	 * The form that saves a path and checks it.
+	 *
+	 * @param string $path    The path to show.
+	 * @param bool   $changing Whether an address is already saved.
+	 */
+	private static function subfolder_path_form( string $path, bool $changing ): void {
+		$id = $changing ? 'hcio-subfolder-path-new' : 'hcio-subfolder-path';
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="hcio-subfolder__form">
+			<input type="hidden" name="action" value="helpcenter_io_subfolder_save">
+			<?php wp_nonce_field( 'helpcenter_io_subfolder_save' ); ?>
+			<label for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Path on this site', 'helpcenter-io' ); ?></label>
+			<div class="hcio-inline">
+				<div class="hcio-prefixed">
+					<span class="hcio-prefixed__base" aria-hidden="true"><bdi><?php echo esc_html( HelpCenter_IO_Subfolder::base_url() ); ?></bdi></span>
+					<input type="text" id="<?php echo esc_attr( $id ); ?>" name="path" value="<?php echo esc_attr( $path ); ?>" class="code" autocomplete="off" spellcheck="false" autocapitalize="off" required aria-describedby="<?php echo esc_attr( $id ); ?>-description">
+				</div>
+				<button type="submit" class="button button-primary"><?php echo esc_html( $changing ? __( 'Save and check', 'helpcenter-io' ) : __( 'Start testing', 'helpcenter-io' ) ); ?></button>
+			</div>
+			<p class="description" id="<?php echo esc_attr( $id ); ?>-description">
+				<?php
+				printf(
+					/* translators: %s: this site's address, such as "https://www.example.com/". */
+					esc_html__( 'The help center answers at %s followed by this path: lowercase letters, numbers and hyphens, such as help or docs. Saving serves it there for testing and runs the setup check.', 'helpcenter-io' ),
+					esc_html( HelpCenter_IO_Subfolder::base_url() )
+				);
+				?>
+			</p>
+		</form>
+		<?php
+	}
+
+	/**
+	 * A list of checks, each with its fix, in the Setup card's style.
+	 *
+	 * @param array<int, array<string, mixed>> $items Each: state, title, detail, and optionally action, copy, link.
+	 */
+	private static function checklist( array $items ): void {
+		if ( array() === $items ) {
+			return;
+		}
+		?>
+		<ul class="hcio-checklist">
+			<?php foreach ( $items as $item ) : ?>
+				<li class="hcio-check hcio-check--<?php echo esc_attr( $item['state'] ); ?>">
+					<span class="hcio-check__icon" aria-hidden="true"></span>
+					<div class="hcio-check__body">
+						<strong><?php echo esc_html( $item['title'] ); ?></strong>
+						<?php if ( '' !== (string) ( $item['detail'] ?? '' ) ) : ?>
+							<span><?php echo esc_html( $item['detail'] ); ?></span>
+						<?php endif; ?>
+					</div>
+					<?php if ( isset( $item['action'] ) || isset( $item['copy'] ) || isset( $item['link'] ) ) : ?>
+						<div class="hcio-check__actions">
+							<?php if ( isset( $item['action'] ) ) : ?>
+								<button type="submit" form="hcio-form-<?php echo esc_attr( str_replace( '_', '-', $item['action'][0] ) ); ?>" class="button button-primary"><?php echo esc_html( $item['action'][1] ); ?></button>
+							<?php endif; ?>
+							<?php if ( isset( $item['copy'] ) ) : ?>
+								<button type="button" class="button hcio-copy" data-copy="<?php echo esc_attr( $item['copy'] ); ?>"><?php echo esc_html( $item['copy_label'] ?? __( 'Copy', 'helpcenter-io' ) ); ?></button>
+							<?php endif; ?>
+							<?php if ( isset( $item['link'] ) && '' !== $item['link'][0] ) : ?>
+								<?php self::external_link( $item['link'][0], $item['link'][1], 'button' ); ?>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php
+	}
+
+	/**
+	 * Without an API key this screen cannot manage subfolder hosting, but the
+	 * proxy keeps serving a help center whose readers may depend on it.
+	 */
+	private static function still_serving_notice(): void {
+		$state = HelpCenter_IO_Subfolder::state();
+		if ( ! HelpCenter_IO_Subfolder::is_serving( $state ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-info hcio-notice"><p>%s</p></div>',
+			esc_html(
+				sprintf(
+					/* translators: %s: an address, such as "https://www.example.com/help". */
+					__( 'Your help center is still served at %s. Connect again with an API key to manage subfolder hosting or turn it off: without one, this site cannot see a change made in HelpCenter.io and keeps serving the path.', 'helpcenter-io' ),
+					(string) $state['address']
+				)
+			)
+		);
+	}
+
 	private static function connection_card( bool $connected ): void {
 		$site   = HelpCenter_IO_Connection::site();
 		$app_id = (string) HelpCenter_IO_Settings::get( 'app_id' );
@@ -925,9 +1373,11 @@ final class HelpCenter_IO_Admin {
 	 */
 	private static function action_forms(): void {
 		$forms = array(
-			'refresh'    => array( 'refresh', array() ),
-			'allow-site' => array( 'allow_site', array() ),
-			'disconnect' => array( 'disconnect', array() ),
+			'refresh'         => array( 'refresh', array() ),
+			'allow-site'      => array( 'allow_site', array() ),
+			'disconnect'      => array( 'disconnect', array() ),
+			'subfolder-check' => array( 'subfolder_check', array() ),
+			'subfolder-off'   => array( 'subfolder_off', array() ),
 		);
 
 		$sections = HelpCenter_IO_Connection::has_api_key() ? HelpCenter_IO_Connection::faq_sections() : array();
